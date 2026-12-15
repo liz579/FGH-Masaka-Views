@@ -85,6 +85,7 @@ const I18N = {
 
     typologyNames: {
       "2bed-townhouse": "2-Bedroom / 1.5 bath Townhouse",
+      "3bed-townhouse-converted": "3-Bedroom / 1.5 bath Townhouse (Converted 2BR)",
       "3bed-townhouse": "3-Bedroom / 2.5 bath Townhouse",
       "3bed-single-family": "3-Bedroom / 3 bath Single-Family Home",
       "4bed-single-family": "4-Bedroom / 3 bath Single-Family Home"
@@ -94,6 +95,7 @@ const I18N = {
       "standard": "Standard",
       "luxe": "Luxe"
     },
+    labelOptionsUsd: "Optional extras selected (USD)",
 
     exchangeRateNote: function (rateFormatted, dateFormatted) {
       return "Converted at an approximate rate of 1 USD = " + rateFormatted +
@@ -198,6 +200,7 @@ const I18N = {
 
     typologyNames: {
       "2bed-townhouse": "Inzu y'ibyumba 2 n'ubwiherero 1.5 (Townhouse)",
+      "3bed-townhouse-converted": "Inzu y'ibyumba 3 n'ubwiherero 1.5 (Townhouse yahinduwe, yahoze ari 2BR)",
       "3bed-townhouse": "Inzu y'ibyumba 3 n'ubwiherero 2.5 (Townhouse)",
       "3bed-single-family": "Inzu y'ibyumba 3 n'ubwiherero 3 (Inzu iri ukwayo)",
       "4bed-single-family": "Inzu y'ibyumba 4 n'ubwiherero 3 (Inzu iri ukwayo)"
@@ -207,6 +210,7 @@ const I18N = {
       "standard": "Inzu isanzwe (Standard)",
       "luxe": "Inzu ihebuje (Luxe)"
     },
+    labelOptionsUsd: "Ibyongeweho byatoranyijwe (Amadolari y'Amerika)",
 
     exchangeRateNote: function (rateFormatted, dateFormatted) {
       var contractedDate = dateFormatted.replace(/^U/, "");

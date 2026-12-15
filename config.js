@@ -25,30 +25,37 @@ const MORTGAGE_CONFIG = {
     {
       id: "2bed-townhouse",
       name: "2-Bedroom / 1.5 bath Townhouse",
-      essentialPriceUSD: 70300,
-      standardAddOnUSD: 8800,
-      luxeAddOnUSD: 14400
+      essentialPriceUSD: 71750,
+      standardAddOnUSD: 5600,
+      luxeAddOnUSD: 10750
+    },
+    {
+      id: "3bed-townhouse-converted",
+      name: "3-Bedroom / 1.5 bath Townhouse (Converted 2BR)",
+      essentialPriceUSD: 72900,
+      standardAddOnUSD: 5600,
+      luxeAddOnUSD: 10800
     },
     {
       id: "3bed-townhouse",
       name: "3-Bedroom / 2.5 bath Townhouse",
-      essentialPriceUSD: 84550,
-      standardAddOnUSD: 11950,
-      luxeAddOnUSD: 18850
+      essentialPriceUSD: 86250,
+      standardAddOnUSD: 7050,
+      luxeAddOnUSD: 14650
     },
     {
       id: "3bed-single-family",
       name: "3-Bedroom / 3 bath Single-Family Home",
-      essentialPriceUSD: 129600,
-      standardAddOnUSD: 11200,
-      luxeAddOnUSD: 22200
+      essentialPriceUSD: 132200,
+      standardAddOnUSD: 11450,
+      luxeAddOnUSD: 17600
     },
     {
       id: "4bed-single-family",
       name: "4-Bedroom / 3 bath Single-Family Home",
-      essentialPriceUSD: 145800,
-      standardAddOnUSD: 15000,
-      luxeAddOnUSD: 24700
+      essentialPriceUSD: 148750,
+      standardAddOnUSD: 12750,
+      luxeAddOnUSD: 20000
     }
   ],
 

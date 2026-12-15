@@ -27,6 +27,8 @@
     typology: document.getElementById("typology"),
     finishing: document.getElementById("finishing"),
     housePriceUsd: document.getElementById("house-price-usd"),
+    housePriceOptionsRow: document.getElementById("house-price-options-row"),
+    housePriceOptionsUsd: document.getElementById("house-price-options-usd"),
     housePriceRwf: document.getElementById("house-price-rwf"),
     exchangeRateNote: document.getElementById("exchange-rate-note"),
 
@@ -88,6 +90,7 @@
     "label-typology": "labelTypology",
     "label-finishing": "labelFinishing",
     "label-house-price-usd": "labelHousePriceUsd",
+    "label-options-usd": "labelOptionsUsd",
     "label-house-price-rwf": "labelHousePriceRwf",
     "section-deposit-title": "sectionDepositTitle",
     "label-deposit": "labelDeposit",
@@ -270,6 +273,11 @@
   // "whatsapp", "both".
   let ctaClicked = "none";
 
+  // Extra cost (USD) for optional add-ons selected on the separate
+  // "House & Options" price calculator, carried over via the
+  // "optionsUsd" query parameter (see readPrefillFromQueryParams below).
+  let extraOptionsUsd = 0;
+
   function getSelectedTypology() {
     return cfg.houseTypologies.find((item) => item.id === el.typology.value);
   }
@@ -287,7 +295,7 @@
     const finishing = getSelectedFinishing();
     if (!typology || !finishing) return 0;
     const addOn = finishing.addOnKey ? typology[finishing.addOnKey] : 0;
-    return typology.essentialPriceUSD + addOn;
+    return typology.essentialPriceUSD + addOn + extraOptionsUsd;
   }
 
   // Standard reducing-balance amortization monthly payment.
@@ -339,6 +347,10 @@
     const houseTotalRwf = houseTotalUsd * cfg.exchangeRate.usdToRwf;
 
     el.housePriceUsd.textContent = formatUsd(houseTotalUsd);
+    el.housePriceOptionsRow.classList.toggle("hidden", extraOptionsUsd <= 0);
+    if (extraOptionsUsd > 0) {
+      el.housePriceOptionsUsd.textContent = formatUsd(extraOptionsUsd);
+    }
     el.housePriceRwf.textContent = "\u2248 " + formatRwf(houseTotalRwf);
 
     const deposit = readNumber(el.deposit);
@@ -580,10 +592,37 @@
   });
   window.addEventListener("pagehide", trySendEstimate);
 
+  // ---- Pre-fill from the "House & Options" price calculator ----
+  // That separate calculator links here with ?typology=<id>&finishing=<id>
+  // &optionsUsd=<n>&lang=<en|rw> so the visitor doesn't have to re-select
+  // their house. Only recognized config ids / valid numbers are applied;
+  // anything else is ignored so a bad link can't break the page.
+  function readPrefillFromQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+
+    const typologyParam = params.get("typology");
+    if (typologyParam && cfg.houseTypologies.some((item) => item.id === typologyParam)) {
+      el.typology.value = typologyParam;
+    }
+
+    const finishingParam = params.get("finishing");
+    if (finishingParam && cfg.finishingPackages.some((item) => item.id === finishingParam)) {
+      el.finishing.value = finishingParam;
+    }
+
+    const optionsUsdParam = parseFloat(params.get("optionsUsd"));
+    if (isFinite(optionsUsdParam) && optionsUsdParam > 0) {
+      extraOptionsUsd = Math.round(optionsUsdParam);
+    }
+
+    const langParam = params.get("lang");
+    if (langParam === "en" || langParam === "rw") {
+      currentLang = langParam;
+    }
+  }
+
   // ---- Initial state ----
-  applyStaticTranslations();
-  syncLoanYearsToBank();
-  updateCalculateButtonLabel();
-  showIdleState();
+  readPrefillFromQueryParams();
+  setLanguage(currentLang);
 })();
 
