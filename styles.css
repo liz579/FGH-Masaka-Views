@@ -216,6 +216,16 @@ body {
   background: #1ebe5a;
 }
 
+.btn-cta-secondary {
+  background: #fff;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+}
+
+.btn-cta-secondary:hover {
+  background: #faf3e6;
+}
+
 .whatsapp-icon {
   flex-shrink: 0;
 }

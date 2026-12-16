@@ -22,6 +22,7 @@ const I18N = {
     mainSubtitle: "Get an instant, non-binding estimate of your monthly mortgage repayment and likelihood of bank approval.",
 
     ctaSalesMap: "Go to Masaka Views Live Sales Map",
+    ctaPriceCalculator: "Price Your House & Options",
     ctaWhatsapp: "Message us on WhatsApp",
 
     sectionHouseTitle: "1. House",
@@ -137,6 +138,7 @@ const I18N = {
     mainSubtitle: "Menya ako kanya igereranyo cy'amafaranga uzishyura buri kwezi ku nguzanyo y'inzu, n'amahirwe yo kwemererwa na banki (iki ni igereranyo gusa, si itangazo rifatika).",
 
     ctaSalesMap: "Reba Ikarita y'Amazu Agurishwa na Masaka Views",
+    ctaPriceCalculator: "Bara Igiciro cy'Inzu Yawe n'Ibyongeweho",
     ctaWhatsapp: "Twandikire kuri WhatsApp",
 
     sectionHouseTitle: "1. Inzu",
